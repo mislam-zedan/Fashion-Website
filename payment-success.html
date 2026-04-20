@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful | UrbanStyle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+            text-align: center;
+            padding: 40px;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .order-details {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .order-details p {
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c7a89;
+        }
+
+        @media (max-width: 480px) {
+            .success-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1>Payment Successful!</h1>
+        <p>Thank you for your purchase</p>
+
+        <div class="order-details" id="orderDetails">
+            <p><strong>Order Number:</strong> <span id="orderId"></span></p>
+            <p><strong>Amount Paid:</strong> $<span id="amount"></span></p>
+            <p><strong>Payment Status:</strong> <span style="color: #28a745;">Completed</span></p>
+            <p><strong>Confirmation Email:</strong> Sent to your email address</p>
+        </div>
+
+        <a href="index.html" class="btn">Continue Shopping</a>
+        <a href="#" class="btn btn-secondary" onclick="window.print()">Print Receipt</a>
+    </div>
+
+    <script>
+        // Get order details from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        const amount = urlParams.get('amount');
+
+        document.getElementById('orderId').textContent = orderId || 'N/A';
+        document.getElementById('amount').textContent = parseFloat(amount).toFixed(2) || '0.00';
+
+        // Clear cart from localStorage
+        localStorage.removeItem('urbanStyleCart');
+
+        // Store order in order history
+        const order = {
+            id: orderId,
+            amount: amount,
+            date: new Date().toISOString(),
+            status: 'completed'
+        };
+
+        const orders = JSON.parse(localStorage.getItem('urbanStyle_orders') || '[]');
+        orders.unshift(order);
+        localStorage.setItem('urbanStyle_orders', JSON.stringify(orders.slice(0, 20)));
+    </script>
+</body>
+
+</html>
